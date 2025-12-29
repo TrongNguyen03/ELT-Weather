@@ -1,0 +1,48 @@
+[2025-12-05T06:47:24.216+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-05T06:47:24.261+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline.ingest_weather manual__2025-12-05T06:47:23.490529+00:00 [queued]>
+[2025-12-05T06:47:24.273+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline.ingest_weather manual__2025-12-05T06:47:23.490529+00:00 [queued]>
+[2025-12-05T06:47:24.288+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 4
+[2025-12-05T06:47:24.311+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): ingest_weather> on 2025-12-05 06:47:23.490529+00:00
+[2025-12-05T06:47:24.323+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline', 'ingest_weather', 'manual__2025-12-05T06:47:23.490529+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/weather_pipeline.py', '--cfg-path', '/tmp/tmpan8e6gnv']
+[2025-12-05T06:47:24.328+0000] {standard_task_runner.py:91} INFO - Job 2: Subtask ingest_weather
+[2025-12-05T06:47:24.331+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=194) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-12-05T06:47:24.332+0000] {standard_task_runner.py:63} INFO - Started process 197 to run task
+[2025-12-05T06:47:24.581+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_pipeline.ingest_weather manual__2025-12-05T06:47:23.490529+00:00 [running]> on host d42a2ab0a057
+[2025-12-05T06:47:24.892+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineer' AIRFLOW_CTX_DAG_ID='weather_pipeline' AIRFLOW_CTX_TASK_ID='ingest_weather' AIRFLOW_CTX_EXECUTION_DATE='2025-12-05T06:47:23.490529+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-05T06:47:23.490529+00:00'
+[2025-12-05T06:47:24.893+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-05T06:47:25.825+0000] {logging_mixin.py:188} INFO - [API] Fetched weather data.
+[2025-12-05T06:47:25.890+0000] {logging_mixin.py:188} INFO - [MinIO] Saved: weather_20251205_064725.json
+[2025-12-05T06:47:25.900+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-05T06:47:25.901+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/weather_pipeline.py", line 16, in run_ingestion
+    save_to_postgres(data)
+  File "/opt/airflow/ingestion/weather_ingest.py", line 88, in save_to_postgres
+    cur.execute(
+psycopg2.errors.UndefinedTable: relation "raw_weather" does not exist
+LINE 1: INSERT INTO raw_weather (timestamp, raw) VALUES ('2025-12-05...
+                    ^
+
+[2025-12-05T06:47:25.925+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_pipeline, task_id=ingest_weather, execution_date=20251205T064723, start_date=20251205T064724, end_date=20251205T064725
+[2025-12-05T06:47:25.940+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 2 for task ingest_weather (relation "raw_weather" does not exist
+LINE 1: INSERT INTO raw_weather (timestamp, raw) VALUES ('2025-12-05...
+                    ^
+; 197)
+[2025-12-05T06:47:25.970+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-12-05T06:47:25.990+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-05T06:47:25.993+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

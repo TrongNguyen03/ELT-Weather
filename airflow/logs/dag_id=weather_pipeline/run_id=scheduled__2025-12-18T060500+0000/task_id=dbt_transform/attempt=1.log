@@ -1,0 +1,72 @@
+[2025-12-18T07:12:06.378+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-18T07:12:06.410+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-18T06:05:00+00:00 [queued]>
+[2025-12-18T07:12:06.419+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-18T06:05:00+00:00 [queued]>
+[2025-12-18T07:12:06.420+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 4
+[2025-12-18T07:12:06.437+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): dbt_transform> on 2025-12-18 06:05:00+00:00
+[2025-12-18T07:12:06.444+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline', 'dbt_transform', 'scheduled__2025-12-18T06:05:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/weather_pipeline.py', '--cfg-path', '/tmp/tmpvi34nn1m']
+[2025-12-18T07:12:06.446+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=232) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-12-18T07:12:06.447+0000] {standard_task_runner.py:91} INFO - Job 6: Subtask dbt_transform
+[2025-12-18T07:12:06.448+0000] {standard_task_runner.py:63} INFO - Started process 233 to run task
+[2025-12-18T07:12:06.515+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-18T06:05:00+00:00 [running]> on host f534fe4d2aa3
+[2025-12-18T07:12:06.608+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineer' AIRFLOW_CTX_DAG_ID='weather_pipeline' AIRFLOW_CTX_TASK_ID='dbt_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-18T06:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-18T06:05:00+00:00'
+[2025-12-18T07:12:06.609+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-18T07:12:14.817+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-18T07:12:14.819+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/weather_pipeline.py", line 52, in dbt_run
+    subprocess.run("""
+  File "/usr/local/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '
+            set -e
+            mkdir -p /tmp/dbt_logs /tmp/dbt_target
+            export DBT_LOG_PATH=/tmp/dbt_logs
+            export DBT_TARGET_PATH=/tmp/dbt_target
+            cd /opt/airflow/dbt
+            dbt run --profile weather_profile --target dev
+        ' returned non-zero exit status 1.
+[2025-12-18T07:12:14.841+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_pipeline, task_id=dbt_transform, execution_date=20251218T060500, start_date=20251218T071206, end_date=20251218T071214
+[2025-12-18T07:12:14.859+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 6 for task dbt_transform (Command '
+            set -e
+            mkdir -p /tmp/dbt_logs /tmp/dbt_target
+            export DBT_LOG_PATH=/tmp/dbt_logs
+            export DBT_TARGET_PATH=/tmp/dbt_target
+            cd /opt/airflow/dbt
+            dbt run --profile weather_profile --target dev
+        ' returned non-zero exit status 1.; 233)
+[2025-12-18T07:12:14.873+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-12-18T07:12:14.893+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-18T07:12:14.899+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2025-12-18T07:20:59.588+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-18T07:20:59.620+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-18T06:05:00+00:00 [queued]>
+[2025-12-18T07:20:59.629+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-18T06:05:00+00:00 [queued]>
+[2025-12-18T07:20:59.629+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 4
+[2025-12-18T07:20:59.645+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): dbt_transform> on 2025-12-18 06:05:00+00:00
+[2025-12-18T07:20:59.654+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline', 'dbt_transform', 'scheduled__2025-12-18T06:05:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/weather_pipeline.py', '--cfg-path', '/tmp/tmp3u62a1hl']
+[2025-12-18T07:20:59.656+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=240) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-12-18T07:20:59.657+0000] {standard_task_runner.py:91} INFO - Job 6: Subtask dbt_transform
+[2025-12-18T07:20:59.657+0000] {standard_task_runner.py:63} INFO - Started process 241 to run task
+[2025-12-18T07:20:59.736+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-18T06:05:00+00:00 [running]> on host f986c9b74139
+[2025-12-18T07:20:59.839+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineer' AIRFLOW_CTX_DAG_ID='weather_pipeline' AIRFLOW_CTX_TASK_ID='dbt_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-18T06:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-18T06:05:00+00:00'
+[2025-12-18T07:20:59.840+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-18T07:21:06.995+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-12-18T07:21:06.996+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-18T07:21:07.006+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=weather_pipeline, task_id=dbt_transform, execution_date=20251218T060500, start_date=20251218T072059, end_date=20251218T072107
+[2025-12-18T07:21:07.035+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-12-18T07:21:07.053+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-18T07:21:07.059+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

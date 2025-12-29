@@ -1,0 +1,26 @@
+[2025-12-19T07:05:00.831+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-19T07:05:00.866+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline.ingest_weather scheduled__2025-12-19T06:05:00+00:00 [queued]>
+[2025-12-19T07:05:00.877+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline.ingest_weather scheduled__2025-12-19T06:05:00+00:00 [queued]>
+[2025-12-19T07:05:00.878+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 4
+[2025-12-19T07:05:00.896+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): ingest_weather> on 2025-12-19 06:05:00+00:00
+[2025-12-19T07:05:00.903+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline', 'ingest_weather', 'scheduled__2025-12-19T06:05:00+00:00', '--job-id', '43', '--raw', '--subdir', 'DAGS_FOLDER/weather_pipeline.py', '--cfg-path', '/tmp/tmpygr7qd06']
+[2025-12-19T07:05:00.906+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=3535) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-12-19T07:05:00.907+0000] {standard_task_runner.py:91} INFO - Job 43: Subtask ingest_weather
+[2025-12-19T07:05:00.908+0000] {standard_task_runner.py:63} INFO - Started process 3537 to run task
+[2025-12-19T07:05:00.986+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_pipeline.ingest_weather scheduled__2025-12-19T06:05:00+00:00 [running]> on host 34126649019c
+[2025-12-19T07:05:01.105+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineer' AIRFLOW_CTX_DAG_ID='weather_pipeline' AIRFLOW_CTX_TASK_ID='ingest_weather' AIRFLOW_CTX_EXECUTION_DATE='2025-12-19T06:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-19T06:05:00+00:00'
+[2025-12-19T07:05:01.106+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-19T07:05:02.151+0000] {logging_mixin.py:188} INFO - [Redpanda] Published weather_raw city=ha_noi
+[2025-12-19T07:05:02.152+0000] {logging_mixin.py:188} INFO - [Ingest Weather] city=ha_noi done
+[2025-12-19T07:05:03.071+0000] {logging_mixin.py:188} INFO - [Redpanda] Published weather_raw city=ho_chi_minh
+[2025-12-19T07:05:03.072+0000] {logging_mixin.py:188} INFO - [Ingest Weather] city=ho_chi_minh done
+[2025-12-19T07:05:03.990+0000] {logging_mixin.py:188} INFO - [Redpanda] Published weather_raw city=da_nang
+[2025-12-19T07:05:03.992+0000] {logging_mixin.py:188} INFO - [Ingest Weather] city=da_nang done
+[2025-12-19T07:05:04.869+0000] {logging_mixin.py:188} INFO - [Redpanda] Published weather_raw city=can_tho
+[2025-12-19T07:05:04.870+0000] {logging_mixin.py:188} INFO - [Ingest Weather] city=can_tho done
+[2025-12-19T07:05:04.871+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-12-19T07:05:04.871+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-19T07:05:04.881+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=weather_pipeline, task_id=ingest_weather, execution_date=20251219T060500, start_date=20251219T070500, end_date=20251219T070504
+[2025-12-19T07:05:04.910+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-12-19T07:05:04.932+0000] {taskinstance.py:3482} INFO - 2 downstream tasks scheduled from follow-on schedule check
+[2025-12-19T07:05:04.937+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

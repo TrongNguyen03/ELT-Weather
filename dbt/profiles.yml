@@ -1,0 +1,11 @@
+weather_profile:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: postgres
+      password: secret
+      port: 5432
+      dbname: weather
+      schema: public

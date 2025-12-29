@@ -1,0 +1,22 @@
+[2025-12-11T05:00:04.172+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-11T05:00:04.206+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline.consume_to_postgres scheduled__2025-12-11T04:00:00+00:00 [queued]>
+[2025-12-11T05:00:04.216+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline.consume_to_postgres scheduled__2025-12-11T04:00:00+00:00 [queued]>
+[2025-12-11T05:00:04.217+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 4
+[2025-12-11T05:00:04.233+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): consume_to_postgres> on 2025-12-11 04:00:00+00:00
+[2025-12-11T05:00:04.242+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline', 'consume_to_postgres', 'scheduled__2025-12-11T04:00:00+00:00', '--job-id', '31', '--raw', '--subdir', 'DAGS_FOLDER/weather_pipeline.py', '--cfg-path', '/tmp/tmppbfau05l']
+[2025-12-11T05:00:04.245+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=542) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-12-11T05:00:04.246+0000] {standard_task_runner.py:91} INFO - Job 31: Subtask consume_to_postgres
+[2025-12-11T05:00:04.248+0000] {standard_task_runner.py:63} INFO - Started process 544 to run task
+[2025-12-11T05:00:04.335+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_pipeline.consume_to_postgres scheduled__2025-12-11T04:00:00+00:00 [running]> on host f382c2513b1f
+[2025-12-11T05:00:04.440+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineer' AIRFLOW_CTX_DAG_ID='weather_pipeline' AIRFLOW_CTX_TASK_ID='consume_to_postgres' AIRFLOW_CTX_EXECUTION_DATE='2025-12-11T04:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-11T04:00:00+00:00'
+[2025-12-11T05:00:04.442+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-11T05:00:04.469+0000] {logging_mixin.py:188} INFO - Postgres consumer started...
+[2025-12-11T05:00:04.533+0000] {logging_mixin.py:188} INFO - [Postgres] Skipped (duplicate timestamp)
+[2025-12-11T05:00:34.545+0000] {logging_mixin.py:188} INFO - [Postgres] Timeout 30s reached, stopping.
+[2025-12-11T05:00:34.548+0000] {logging_mixin.py:188} INFO - [Postgres] Batch done (0 messages).
+[2025-12-11T05:00:34.549+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-12-11T05:00:34.550+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-11T05:00:34.563+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=weather_pipeline, task_id=consume_to_postgres, execution_date=20251211T040000, start_date=20251211T050004, end_date=20251211T050034
+[2025-12-11T05:00:34.590+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-12-11T05:00:34.606+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-11T05:00:34.611+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

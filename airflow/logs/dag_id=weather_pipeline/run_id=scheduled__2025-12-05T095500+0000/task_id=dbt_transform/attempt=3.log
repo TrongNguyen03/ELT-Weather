@@ -1,0 +1,136 @@
+[2025-12-05T10:01:43.396+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-05T10:01:43.438+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-05T09:55:00+00:00 [queued]>
+[2025-12-05T10:01:43.448+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-05T09:55:00+00:00 [queued]>
+[2025-12-05T10:01:43.449+0000] {taskinstance.py:2303} INFO - Starting attempt 3 of 4
+[2025-12-05T10:01:43.466+0000] {taskinstance.py:2327} INFO - Executing <Task(BashOperator): dbt_transform> on 2025-12-05 09:55:00+00:00
+[2025-12-05T10:01:43.474+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline', 'dbt_transform', 'scheduled__2025-12-05T09:55:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/weather_pipeline.py', '--cfg-path', '/tmp/tmpyra6i6jo']
+[2025-12-05T10:01:43.477+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=203) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-12-05T10:01:43.477+0000] {standard_task_runner.py:91} INFO - Job 5: Subtask dbt_transform
+[2025-12-05T10:01:43.478+0000] {standard_task_runner.py:63} INFO - Started process 204 to run task
+[2025-12-05T10:01:43.552+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-05T09:55:00+00:00 [running]> on host 7c860c45e49d
+[2025-12-05T10:01:43.639+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineer' AIRFLOW_CTX_DAG_ID='weather_pipeline' AIRFLOW_CTX_TASK_ID='dbt_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-05T09:55:00+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-05T09:55:00+00:00'
+[2025-12-05T10:01:43.640+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-05T10:01:43.655+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-05T10:01:43.656+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/dbt && dbt run --profile weather_profile --target dev']
+[2025-12-05T10:01:43.664+0000] {subprocess.py:86} INFO - Output:
+[2025-12-05T10:01:45.783+0000] {subprocess.py:93} INFO - [0m10:01:45  Encountered an error:
+[2025-12-05T10:01:45.784+0000] {subprocess.py:93} INFO - [Errno 13] Permission denied: '/opt/***/dbt/logs/dbt.log'
+[2025-12-05T10:01:45.785+0000] {subprocess.py:93} INFO - [0m10:01:45  Traceback (most recent call last):
+[2025-12-05T10:01:45.786+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 178, in wrapper
+[2025-12-05T10:01:45.786+0000] {subprocess.py:93} INFO -     result, success = func(*args, **kwargs)
+[2025-12-05T10:01:45.786+0000] {subprocess.py:93} INFO -                       ^^^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:01:45.787+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 101, in wrapper
+[2025-12-05T10:01:45.787+0000] {subprocess.py:93} INFO -     setup_event_logger(flags=flags, callbacks=callbacks)
+[2025-12-05T10:01:45.787+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt/events/logging.py", line 100, in setup_event_logger
+[2025-12-05T10:01:45.788+0000] {subprocess.py:93} INFO -     add_logger_to_manager(
+[2025-12-05T10:01:45.788+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/event_manager_client.py", line 15, in add_logger_to_manager
+[2025-12-05T10:01:45.788+0000] {subprocess.py:93} INFO -     _EVENT_MANAGER.add_logger(logger)
+[2025-12-05T10:01:45.789+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/event_manager.py", line 88, in add_logger
+[2025-12-05T10:01:45.789+0000] {subprocess.py:93} INFO -     _JsonLogger(config) if config.line_format == LineFormat.Json else _TextLogger(config)
+[2025-12-05T10:01:45.790+0000] {subprocess.py:93} INFO -                                                                       ^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:01:45.790+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/logger.py", line 147, in __init__
+[2025-12-05T10:01:45.790+0000] {subprocess.py:93} INFO -     super().__init__(config)
+[2025-12-05T10:01:45.791+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/logger.py", line 107, in __init__
+[2025-12-05T10:01:45.791+0000] {subprocess.py:93} INFO -     file_handler = RotatingFileHandler(
+[2025-12-05T10:01:45.791+0000] {subprocess.py:93} INFO -                    ^^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:01:45.792+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/handlers.py", line 155, in __init__
+[2025-12-05T10:01:45.792+0000] {subprocess.py:93} INFO -     BaseRotatingHandler.__init__(self, filename, mode, encoding=encoding,
+[2025-12-05T10:01:45.793+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/handlers.py", line 58, in __init__
+[2025-12-05T10:01:45.793+0000] {subprocess.py:93} INFO -     logging.FileHandler.__init__(self, filename, mode=mode,
+[2025-12-05T10:01:45.794+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/__init__.py", line 1231, in __init__
+[2025-12-05T10:01:45.794+0000] {subprocess.py:93} INFO -     StreamHandler.__init__(self, self._open())
+[2025-12-05T10:01:45.795+0000] {subprocess.py:93} INFO -                                  ^^^^^^^^^^^^
+[2025-12-05T10:01:45.795+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/__init__.py", line 1263, in _open
+[2025-12-05T10:01:45.795+0000] {subprocess.py:93} INFO -     return open_func(self.baseFilename, self.mode,
+[2025-12-05T10:01:45.796+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:01:45.796+0000] {subprocess.py:93} INFO - PermissionError: [Errno 13] Permission denied: '/opt/***/dbt/logs/dbt.log'
+[2025-12-05T10:01:45.796+0000] {subprocess.py:93} INFO - 
+[2025-12-05T10:01:45.992+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2025-12-05T10:01:45.994+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-05T10:01:46.006+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2025-12-05T10:01:46.010+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_pipeline, task_id=dbt_transform, execution_date=20251205T095500, start_date=20251205T100143, end_date=20251205T100146
+[2025-12-05T10:01:46.024+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 5 for task dbt_transform (Bash command failed. The command returned a non-zero exit code 2.; 204)
+[2025-12-05T10:01:46.066+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-12-05T10:01:46.083+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-05T10:01:46.089+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2025-12-05T10:06:05.457+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-12-05T10:06:05.498+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-05T09:55:00+00:00 [queued]>
+[2025-12-05T10:06:05.512+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-05T09:55:00+00:00 [queued]>
+[2025-12-05T10:06:05.512+0000] {taskinstance.py:2303} INFO - Starting attempt 3 of 4
+[2025-12-05T10:06:05.528+0000] {taskinstance.py:2327} INFO - Executing <Task(BashOperator): dbt_transform> on 2025-12-05 09:55:00+00:00
+[2025-12-05T10:06:05.538+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_pipeline', 'dbt_transform', 'scheduled__2025-12-05T09:55:00+00:00', '--job-id', '9', '--raw', '--subdir', 'DAGS_FOLDER/weather_pipeline.py', '--cfg-path', '/tmp/tmp23ajxivb']
+[2025-12-05T10:06:05.542+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=208) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-12-05T10:06:05.543+0000] {standard_task_runner.py:91} INFO - Job 9: Subtask dbt_transform
+[2025-12-05T10:06:05.543+0000] {standard_task_runner.py:63} INFO - Started process 210 to run task
+[2025-12-05T10:06:05.617+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_pipeline.dbt_transform scheduled__2025-12-05T09:55:00+00:00 [running]> on host 01d6cacc0f53
+[2025-12-05T10:06:05.710+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineer' AIRFLOW_CTX_DAG_ID='weather_pipeline' AIRFLOW_CTX_TASK_ID='dbt_transform' AIRFLOW_CTX_EXECUTION_DATE='2025-12-05T09:55:00+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-05T09:55:00+00:00'
+[2025-12-05T10:06:05.711+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-12-05T10:06:05.726+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-12-05T10:06:05.727+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/dbt && dbt run --profile weather_profile --target dev']
+[2025-12-05T10:06:05.736+0000] {subprocess.py:86} INFO - Output:
+[2025-12-05T10:06:08.251+0000] {subprocess.py:93} INFO - [0m10:06:08  Encountered an error:
+[2025-12-05T10:06:08.251+0000] {subprocess.py:93} INFO - [Errno 13] Permission denied: '/opt/***/dbt/logs/dbt.log'
+[2025-12-05T10:06:08.255+0000] {subprocess.py:93} INFO - [0m10:06:08  Traceback (most recent call last):
+[2025-12-05T10:06:08.257+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 178, in wrapper
+[2025-12-05T10:06:08.257+0000] {subprocess.py:93} INFO -     result, success = func(*args, **kwargs)
+[2025-12-05T10:06:08.258+0000] {subprocess.py:93} INFO -                       ^^^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:06:08.258+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt/cli/requires.py", line 101, in wrapper
+[2025-12-05T10:06:08.259+0000] {subprocess.py:93} INFO -     setup_event_logger(flags=flags, callbacks=callbacks)
+[2025-12-05T10:06:08.259+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt/events/logging.py", line 100, in setup_event_logger
+[2025-12-05T10:06:08.260+0000] {subprocess.py:93} INFO -     add_logger_to_manager(
+[2025-12-05T10:06:08.261+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/event_manager_client.py", line 15, in add_logger_to_manager
+[2025-12-05T10:06:08.261+0000] {subprocess.py:93} INFO -     _EVENT_MANAGER.add_logger(logger)
+[2025-12-05T10:06:08.262+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/event_manager.py", line 88, in add_logger
+[2025-12-05T10:06:08.263+0000] {subprocess.py:93} INFO -     _JsonLogger(config) if config.line_format == LineFormat.Json else _TextLogger(config)
+[2025-12-05T10:06:08.263+0000] {subprocess.py:93} INFO -                                                                       ^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:06:08.264+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/logger.py", line 147, in __init__
+[2025-12-05T10:06:08.264+0000] {subprocess.py:93} INFO -     super().__init__(config)
+[2025-12-05T10:06:08.265+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/dbt_common/events/logger.py", line 107, in __init__
+[2025-12-05T10:06:08.266+0000] {subprocess.py:93} INFO -     file_handler = RotatingFileHandler(
+[2025-12-05T10:06:08.266+0000] {subprocess.py:93} INFO -                    ^^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:06:08.267+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/handlers.py", line 155, in __init__
+[2025-12-05T10:06:08.267+0000] {subprocess.py:93} INFO -     BaseRotatingHandler.__init__(self, filename, mode, encoding=encoding,
+[2025-12-05T10:06:08.268+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/handlers.py", line 58, in __init__
+[2025-12-05T10:06:08.268+0000] {subprocess.py:93} INFO -     logging.FileHandler.__init__(self, filename, mode=mode,
+[2025-12-05T10:06:08.269+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/__init__.py", line 1231, in __init__
+[2025-12-05T10:06:08.270+0000] {subprocess.py:93} INFO -     StreamHandler.__init__(self, self._open())
+[2025-12-05T10:06:08.270+0000] {subprocess.py:93} INFO -                                  ^^^^^^^^^^^^
+[2025-12-05T10:06:08.271+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.12/logging/__init__.py", line 1263, in _open
+[2025-12-05T10:06:08.271+0000] {subprocess.py:93} INFO -     return open_func(self.baseFilename, self.mode,
+[2025-12-05T10:06:08.272+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2025-12-05T10:06:08.272+0000] {subprocess.py:93} INFO - PermissionError: [Errno 13] Permission denied: '/opt/***/dbt/logs/dbt.log'
+[2025-12-05T10:06:08.273+0000] {subprocess.py:93} INFO - 
+[2025-12-05T10:06:08.516+0000] {subprocess.py:97} INFO - Command exited with return code 2
+[2025-12-05T10:06:08.518+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-12-05T10:06:08.531+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.
+[2025-12-05T10:06:08.539+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=weather_pipeline, task_id=dbt_transform, execution_date=20251205T095500, start_date=20251205T100605, end_date=20251205T100608
+[2025-12-05T10:06:08.554+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 9 for task dbt_transform (Bash command failed. The command returned a non-zero exit code 2.; 210)
+[2025-12-05T10:06:08.574+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-12-05T10:06:08.591+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-12-05T10:06:08.596+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

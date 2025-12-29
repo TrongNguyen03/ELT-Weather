@@ -1,0 +1,22 @@
+name: weather_dbt
+version: 1.0.0
+
+profile: weather_profile
+
+models:
+  weather_dbt:
+
+    staging:
+      +schema: staging
+      weather:
+        +materialized: view
+      air_quality:
+        +materialized: view
+
+    marts:
+      +schema: marts
+      dimensions:
+        +materialized: view
+      facts:
+        +materialized: table
+

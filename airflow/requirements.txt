@@ -1,0 +1,5 @@
+minio
+requests
+psycopg2-binary
+dbt-postgres
+confluent-kafka
